@@ -42,3 +42,13 @@ jobs:
             ghcr.io/${{ github.repository }}:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
+  deploiement:
+    needs: image # on ne deploie QUE ce qui est teste et publie
+    runs-on: self-hosted # MA machine, celle qui voit minikube
+    steps:
+     - name: Deployer l’image de ce commit
+       run: |
+        kubectl set image deployment/portail \
+          portail=ghcr.io/${{ github.repository }}:${{ github.sha }}
+     - name: Verifier que le deploiement a ABOUTI
+       run: kubectl rollout status deployment/portail --timeout=120s

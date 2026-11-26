@@ -1,0 +1,32 @@
+f6bf64a9cc735d51e9998fa9c818b7c56951d14d: Pulling from gedeonlokossou/portail
+f817089fee41: Pulling fs layer
+286d8c291daa: Pulling fs layer
+40748add9f4f: Pulling fs layer
+30cf67d7101c: Pulling fs layer
+e3e428093f5e: Pulling fs layer
+8f45b099c580: Pulling fs layer
+0f1404bd525d: Pulling fs layer
+e246689099a8: Pulling fs layer
+7e8e0dfe14af: Pulling fs layer
+f817089fee41: Download complete
+286d8c291daa: Download complete
+30cf67d7101c: Download complete
+e3e428093f5e: Download complete
+8f45b099c580: Download complete
+0f1404bd525d: Download complete
+e246689099a8: Download complete
+7e8e0dfe14af: Download complete
+707ae57589d5: Download complete
+40748add9f4f: Download complete
+40748add9f4f: Pull complete
+30cf67d7101c: Pull complete
+e3e428093f5e: Pull complete
+286d8c291daa: Pull complete
+0f1404bd525d: Pull complete
+8f45b099c580: Pull complete
+e246689099a8: Pull complete
+f817089fee41: Pull complete
+7e8e0dfe14af: Pull complete
+Digest: sha256:0486dac0f7653047f27fbbd04caf233a7baa8c6bbbd11a28a559fa60813c6b6c
+Status: Downloaded newer image for ghcr.io/gedeonlokossou/portail:f6bf64a9cc735d51e9998fa9c818b7c56951d14d
+ghcr.io/gedeonlokossou/portail:f6bf64a9cc735d51e9998fa9c818b7c56951d14d
