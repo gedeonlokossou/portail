@@ -1,0 +1,14 @@
+# ============================================================
+# TP4 - service.yaml : expose le Deployment "portail"
+# ============================================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: portail
+spec:
+  type: NodePort          # rend le service accessible depuis le poste
+  selector:
+    app: portail          # LE SEUL lien avec les pods (doit matcher les labels)
+  ports:
+    - port: 80            # port "interne" du service
+      targetPort: 8000    # port réel de l'app dans le conteneur

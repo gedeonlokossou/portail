@@ -1,0 +1,34 @@
+==================================================
+PREUVE DE COMPORTEMENT DOCKER COMPOSE (Étape 4)
+==================================================
+
+1. SANS HEALTHCHECK (Forme courte : depends_on: [base])
+--------------------------------------------------------
+Commande lancée : docker compose up
+Résultat dans les logs du portail :
+
+portail-1  | 2026-11-19 12:07:44,642 ERROR portail ATTENTION base injoignable au demarrage (connection failed: connection to server at "172.18.0.3", port 5432 failed: Connection refused
+portail-1  |    Is the server running on that host and accepting TCP/IP connections?) -- l'application demarre quand meme et repondra 503 sur /sante
+base-1     | performing post-bootstrap initialization ... ok
+portail-1  | 2026-11-19 12:07:44,763 ERROR portail ATTENTION base injoignable au demarrage (connection failed: connection to server at "172.18.0.3", port 5432 failed: Connection refused
+portail-1  |    Is the server running on that host and accepting TCP/IP connections?) -- l'application demarre quand meme et repondra 503 sur /sante
+
+-> CONSTAT : Sans healthcheck, le service "portail" démarre immédiatement 
+avant que PostgreSQL ne soit prêt à accepter les connexions, ce qui provoque 
+des erreurs. La forme courte de depends_on ne suffit pas.
+
+2. AVEC HEALTHCHECK (Forme longue : condition: service_healthy)
+--------------------------------------------------------
+Commande lancée : docker compose down -v  puis  docker compose up -d
+Résultat de la commande "docker compose ps" :
+
+
+C:\Users\Gédéon LOKOSSOU\Downloads\portail\portail>docker compose ps
+NAME                IMAGE            COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+portail-base-1      postgres:16      "docker-entrypoint.s…"   base      57 seconds ago   Up 56 seconds (healthy)   5432/tcp
+portail-cache-1     redis:7-alpine   "docker-entrypoint.s…"   cache     57 seconds ago   Up 56 seconds             6379/tcp
+portail-portail-1   portail:1.0      "gunicorn --bind 0.0…"   portail   57 seconds ago   Up 50 seconds             0.0.0.0:8080->8000/tcp, [::]:8080->8000/tcp
+
+CONSTAT : Avec la condition "service_healthy", Docker attend que la 
+commande "pg_isready" réussisse. Le statut de la base est bien "(healthy)" 
+et le service portail démarre sans aucune erreur de connexion.
